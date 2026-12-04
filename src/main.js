@@ -82,7 +82,7 @@ function hitMine(){velocity.multiplyScalar(-.25);player.position.add(new THREE.V
 function checkWin(){if(collected===3&&alignment()>=LEVELS[level].min&&player.position.distanceTo(portal.position)<1.8){running=false;won=true;$('winTitle').textContent=level===6?'THE POLARISCOPE RESTORED':'DECK '+(level+1)+' CLEARED';$('winText').textContent=level===6?'You restored the galleon beacon. The seven-deck voyage is complete.':'The light path is stable. Prepare for the next deck.';$('nextBtn').textContent=level===6?'PLAY AGAIN ↻':'NEXT DECK →';ui.win.classList.remove('hidden')}}
 function moveVector(){const v=new THREE.Vector3();if(held.KeyW||held.ArrowUp)v.z-=1;if(held.KeyS||held.ArrowDown)v.z+=1;if(held.KeyA||held.ArrowLeft)v.x-=1;if(held.KeyD||held.ArrowRight)v.x+=1;if(v.lengthSq())v.normalize();return v}
 function jump(){if(running&&!paused&&Math.abs(player.position.y)<.05)velocity.y=7.5}
-function rotateByMobile(){rotateFilter('A');rotateFilter('B')}
+function rotateByMobile(){rotateFilter('A')}
 function start(){ui.start.classList.add('hidden');ui.guide.classList.add('hidden');ui.hud.classList.remove('hidden');running=true;paused=false;buildLevel(level);renderer.domElement.focus()}
 $('startBtn').addEventListener('click',start);$('guideStart').addEventListener('click',start);
 $('instructionsBtn').addEventListener('click',()=>ui.guide.classList.remove('hidden'));$('closeInstructions').addEventListener('click',()=>ui.guide.classList.add('hidden'));
@@ -93,7 +93,7 @@ $('restartBtn').addEventListener('click',()=>{ui.pause.classList.add('hidden');p
 $('nextBtn').addEventListener('click',()=>{ui.win.classList.add('hidden');level=(level+1)%7;won=false;running=true;buildLevel(level)});
 $('mobileJump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});$('mobileRotate').addEventListener('pointerdown',e=>{e.preventDefault();rotateByMobile()});
 document.querySelectorAll('[data-move]').forEach(btn=>{const key={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[btn.dataset.move];btn.addEventListener('pointerdown',e=>{e.preventDefault();held[key]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,()=>held[key]=false))});
-window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();held[e.code]=true;if(e.repeat)return;if(e.code==='Space')jump();if(e.code==='KeyQ')rotateFilter('A');if(e.code==='KeyE')rotateFilter('B');if(e.code==='KeyR'&&running){buildLevel(level)}if(e.code==='Escape'&&running){paused=!paused;ui.pause.classList.toggle('hidden',!paused)}});
+window.addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!held[e.code]&&['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)&&running&&!paused)countAction();held[e.code]=true;if(e.repeat)return;if(e.code==='Space')jump();if(e.code==='KeyQ')rotateFilter('A');if(e.code==='KeyE')rotateFilter('B');if(e.code==='KeyR'&&running){buildLevel(level)}if(e.code==='Escape'&&running){paused=!paused;ui.pause.classList.toggle('hidden',!paused)}});
 window.addEventListener('keyup',e=>held[e.code]=false);window.addEventListener('blur',()=>Object.keys(held).forEach(k=>held[k]=false));
 function animate(t=0){requestAnimationFrame(animate);const dt=Math.min((t-lastTime)/1000||0,.04);lastTime=t;const time=t*.001;
   crystals.forEach(g=>{g.rotation.y+=dt*1.1;g.position.y=.12+Math.sin(time*2+g.userData.phase)*.14});
