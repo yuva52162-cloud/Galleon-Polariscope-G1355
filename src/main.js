@@ -17,7 +17,9 @@ const LEVELS = [
   {name:'The Polariscope Heart',speed:6.8,crystals:3,min:95,obstacles:6}
 ];
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x052b34);\n// Use the captain-supplied shipwreck artwork as the distant underwater environment.\nnew THREE.TextureLoader().load('./assets/shipwreck.webp', texture => { texture.colorSpace = THREE.SRGBColorSpace; const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(70,70), new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.42,depthWrite:false})); backdrop.position.set(0,14,-34); backdrop.renderOrder = -1; scene.add(backdrop); });
+scene.background = new THREE.Color(0x052b34);
+// Use the captain-supplied shipwreck artwork as the distant underwater environment.
+new THREE.TextureLoader().load('./assets/shipwreck.webp', texture => { texture.colorSpace = THREE.SRGBColorSpace; const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(70,70), new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.42,depthWrite:false})); backdrop.position.set(0,14,-34); backdrop.renderOrder = -1; scene.add(backdrop); });
 scene.fog = new THREE.FogExp2(0x06333b,.022);
 const camera = new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,180);
 camera.position.set(0,10,15);
