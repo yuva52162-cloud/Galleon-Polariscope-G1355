@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#062b31">
+  <meta name="description" content="Galleon Polariscope — a 3D underwater logic adventure.">
+  <title>Galleon Polariscope</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="app">
+    <div id="game"></div>
+    <header class="topbar"><div class="brand">⚓ GALLEON <span>POLARISCOPE</span></div><div class="topstats"><span id="levelLabel">DECK 01 / 07</span><span id="movesLabel">MOVES 00</span><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div></header>
+    <section id="hud" class="hud hidden"><div class="mission"><small>MISSION</small><strong id="missionText">Align the polarised light</strong></div><div class="objective"><span>CRYSTALS</span><strong id="crystalCount">0 / 3</strong></div><div class="filter-panel"><small>POLARISCOPE</small><div class="filter-row"><span>FILTER A</span><b id="angleA">0°</b><button id="rotateA">↻</button></div><div class="filter-row"><span>FILTER B</span><b id="angleB">90°</b><button id="rotateB">↻</button></div><div class="signal"><i id="signalFill"></i></div><small id="signalText">LIGHT ALIGNMENT: 0%</small></div></section>
+    <section id="startScreen" class="overlay"><div class="start-card"><p class="eyebrow">A 3D UNDERWATER LOGIC ADVENTURE</p><h1>GALLEON<br><em>POLARISCOPE</em></h1><p class="intro">A forgotten ship. Seven sunken decks. One beam of light can reveal the way forward.</p><button id="startBtn" class="primary">DIVE IN <span>→</span></button><button id="instructionsBtn" class="secondary">HOW TO PLAY</button><div class="start-foot">DESKTOP + MOBILE · 7 DECKS · PUZZLE ADVENTURE</div></div></section>
+    <section id="instructions" class="overlay hidden"><div class="info-card"><button class="close" id="closeInstructions">×</button><p class="eyebrow">CAPTAIN'S FIELD GUIDE</p><h2>HOW TO PLAY</h2><div class="instruction-grid"><article><b>01 · EXPLORE</b><p>Move around the wreck and collect all three glowing crystals on each deck.</p></article><article><b>02 · POLARISE</b><p>Rotate Filter A and Filter B until the light beam reaches full alignment.</p></article><article><b>03 · SURVIVE</b><p>Avoid floating ballast mines. Every fifth action shifts gravity by 90°.</p></article><article><b>04 · ESCAPE</b><p>Reach the illuminated portal after collecting crystals and solving the light puzzle.</p></article></div><div class="keys"><span>WASD / ARROWS <small>MOVE</small></span><span>SPACE <small>JUMP</small></span><span>Q / E <small>ROTATE FILTERS</small></span><span>R <small>RESTART DECK</small></span></div><p class="mobile-note">On phones, use the on-screen D-pad and action buttons.</p><button id="guideStart" class="primary">READY TO DIVE →</button></div></section>
+    <section id="pauseScreen" class="overlay hidden"><div class="small-card"><p class="eyebrow">DIVE PAUSED</p><h2>TAKE A BREATH</h2><button id="resumeBtn" class="primary">RESUME</button><button id="restartBtn" class="secondary">RESTART DECK</button></div></section>
+    <section id="winScreen" class="overlay hidden"><div class="small-card"><p class="eyebrow">DECK CLEARED</p><h2 id="winTitle">LIGHT RESTORED</h2><p id="winText">The next deck awaits.</p><button id="nextBtn" class="primary">NEXT DECK →</button></div></section>
+    <div class="mobile-controls" id="mobileControls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="mobile-actions"><button id="mobileJump">JUMP</button><button id="mobileRotate">ROTATE</button></div></div>
+    <div id="toast" class="toast"></div><div class="crosshair">✦</div><div class="bottom-hint" id="bottomHint">COLLECT THE THREE LIGHT CRYSTALS</div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
